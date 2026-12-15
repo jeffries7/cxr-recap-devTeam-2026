@@ -1,0 +1,136 @@
+# ==========================================================
+#  CXR 2026 RECAP — EDITABLE CONTENT
+#  Edit this file, save, and refresh the page.
+#
+#  Rules:
+#   - Lines starting with # are notes and are ignored.
+#   - [Section names] must stay exactly as they are.
+#   - Use | to split a line into parts (e.g. label | value).
+#   - Numbers count up on screen; text shows as written.
+# ==========================================================
+
+
+# ---------- PAGE 1: BUILD REPORT ----------
+
+# Up to 4. Label | number
+[build stats]
+Polygons modelled | 2,477,000
+Art assets created | 1,540
+Textures created | 3,850
+Commits pushed | 1,501
+
+# Project | commits (bars are sized automatically)
+[commits by project]
+Headrush Arena | 932
+Campus-XR platform | 569
+
+# Project | art assets (bars are sized automatically)
+[assets by project]
+Headrush Arena | 170
+Campus-XR platform | 1,224
+
+# Image file | caption. Up to 3; the first is the big one at the top.
+# Put the images in a "renders" folder next to index.html.
+[renders]
+renders/squash.jpg | Squash court
+renders/egypt.jpg | Egypt
+renders/greece.jpg | Greece
+
+# Role | names (shown in this order)
+[credits]
+art | Gav
+backend | Tony, Cameron
+code | Josh, Ethan, Levent
+design, SFX & QA | Trevor
+
+
+# ---------- PAGE 2: PATCH NOTES ----------
+
+[features]
+Campus Whiteboard: our centralised infinite whiteboard
+Campus Pulse: a real-time data tracking dashboard
+Squash: a huge success across all users
+Teaching Assistant: our first 2.0 AI feature
+WebGL: proving to be invaluable to customers
+Greece & Egypt: our biggest and best environments!
+Long-awaited wormhole. No. More. Black. Screens.
+Headrush Arena released on Quest
+Headrush Arena: huge post release updates
+
+# Anything after | is highlighted in brighter green.
+[bugs]
+Increased Campus-XR stability
+Built a robust YT streaming service
+Improvements to source control and build deployment
+The elusive shooting bug in KS
+
+
+# ---------- PAGE 3: KNOWN ISSUES + UPGRADE ----------
+
+# Status | description  (status is shown in [BRACKETS])
+[issues]
+PATCHING | Headrush Arena: did hit financial targets
+ONGOING | Continued YT issues.
+LEARNED | First negative customer review.
+REOPENED | “Take others” issues, in 2026!
+
+
+# ---------- PAGE 4: SQUAD SELECT ----------
+
+# One line per person (up to 8), shown left to right.
+# Name | Class | Level | Stat:score, Stat:score, Stat:score (scores 0-10) | 2027 unlock | photo (optional)
+# Everyone levels up by one on screen. Class colours: Art = purple, Backend = teal,
+# Code = blue, Design/SFX/QA = orange. For a photo, put e.g. team/gav.jpg next to index.html.
+[squad]
+Gav | Art | 26 | Modelling:10, Texturing:9, Poly count:10 | [2027 UNLOCK] | team/gav.jpg
+Cameron | Backend | 26 | Endpoints:8, Data:8, Speed:9 | [2027 UNLOCK]
+Tony | Backend | 26 | APIs:9, Databases:9, Uptime:9 | [2027 UNLOCK]
+Ethan | Code | 26 | Gameplay:8, Debugging:8, Snacks:7 | [2027 UNLOCK] | team/ethan.jpg
+Josh | Code | 26 | Unity:9, Networking:8, Caffeine:9 | [2027 UNLOCK] | team/josh.jpg
+Trevor | Design, SFX & QA | 26 | Level design:8, Sound:9, Bug hunting:10 | [2027 UNLOCK] | team/trevor.jpg
+
+
+# ---------- PAGE 5: 2027 LOBBY ----------
+
+# Two teams. The name after "team" is shown on the band.
+# Add "| locked" to show a goal as locked.
+# "open slots | N" adds empty rows.
+[team Headrush Arena]
+Keep shipping updates
+Grow the player base
+Season pass
+Steam Frame port | locked
+PS VR port | locked
+open slots | 1
+
+[team Campus-XR platform]
+Language/Learning Lab
+Science Lessons
+Builder Assets
+Project upgrade
+Upgrade all AI components
+open slots | 1
+
+# Four lines, Q1 to Q4
+[quarters]
+Launch our first AI 2.0 feature
+Upgrade to Unity 7
+Complete portal endpoint integration
+Release more AI 2.0 features
+
+# Label | value
+[season settings]
+Mode | Co-op
+Map | 2027
+Length | 12 months
+Squad | 6 devs
+Platforms | Quest
+Difficulty | Hard (bring snacks)
+
+
+# ---------- ONE-LINERS ----------
+
+[settings]
+lobby subtitle | [ONE-LINE MISSION FOR THE YEAR] · 12 months · UK
+changelog | Headrush Arena updates · growing the player base · [2027 HEADLINE TARGET]
+warnings | [00]

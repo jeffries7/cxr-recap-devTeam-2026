@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CXR 2026 recap preview</title>
+<meta name="claude:search" content="A scroll-driven animated year-in-review website preview for a game studio's development team. A green retro terminal types out 2026 patch notes, an artist's stats and known issues, then glitches, switches off like a CRT and boots into a Headrush Arena game-style menu and lobby showing the launch and 2027 targets. Scroll or use arrow keys to step through it like a presentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;600&family=Saira+Condensed:wght@600;700;800;900&family=Exo+2:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--g:#33FF66;--gd:#1FA347;--gl:#9CFFB5;--amb:#FFB000;--navy:#0C1633;--panel:#142450;--edge:#2A4A8E;--blue:#3C8CFF;--org:#FF7A1A;--orgd:#C24E00;--sky:#B9C8E6;--lab:#8FA8D6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#000;color:#fff;overflow:hidden;height:100%;overscroll-behavior:none}
+body{overflow-x:clip}
+#view{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#000}
+#stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;overflow:hidden;background:#000;transform-origin:center}
+.layer{position:absolute;inset:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="view">
+<div id="stage">
+
+<style>
+#term{background:#050805;color:var(--g);font:17px/1.5 'IBM Plex Mono',monospace;--gs:0;--gx:1;text-shadow:0 0 6px rgba(51,255,102,.45);transform-origin:center}
+#term.gl{text-shadow:calc(var(--gs)*var(--gx)*-5px) 0 rgba(255,122,26,.85),calc(var(--gs)*var(--gx)*5px) 0 rgba(111,224,255,.85),0 0 6px rgba(51,255,102,.45)}
+#term::after{content:"";position:absolute;inset:0;pointer-events:none;will-change:transform;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.55));z-index:5}
+.bar{position:absolute;left:64px;right:64px;top:36px;display:flex;justify-content:space-between;color:var(--gd);font-size:14px;border-bottom:1px solid #154D24;padding-bottom:10px}
+.page{position:absolute;left:64px;right:64px;top:92px;bottom:40px;display:none}
+.ln{min-height:25px;white-space:pre}
+.dim{color:var(--gd)}.ok{color:var(--g)}.hi{color:var(--gl)}.am{color:var(--amb);text-shadow:0 0 6px rgba(255,176,0,.45)}.aml{color:#FFD27A}
+.h1{font:400 100px/1 'VT323',monospace;margin:10px 0 2px}
+.h1s{font:400 58px/1 'VT323',monospace;margin:6px 0 10px}
+.h2{font:400 38px/1.15 'VT323',monospace;margin-top:14px}
+.gap{min-height:10px}
+.cur{display:inline-block;width:12px;height:22px;background:var(--g);vertical-align:-4px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;color:var(--gd);font-size:15px;opacity:0;transition:opacity .4s}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tile{border:1px solid var(--gd);padding:10px 18px;opacity:0;transform:translateY(12px)}
+.tile b{display:block;font:400 50px/1.1 'VT323',monospace;color:var(--g)}
+.tile span{color:var(--gd);font-size:14px}
+.win{border:1px solid var(--gd);display:flex;flex-direction:column;opacity:0}
+.win .wt{display:flex;justify-content:space-between;padding:6px 14px;border-bottom:1px solid var(--gd);color:var(--gd);font-size:14px}
+.shot{border:1px dashed var(--gd);background:#08140B;display:grid;place-items:center;color:var(--gd);font-size:14px;position:relative;overflow:hidden}
+.shot::before{content:"";position:absolute;left:0;right:0;height:30%;background:linear-gradient(transparent,rgba(51,255,102,.10),transparent);animation:scan 2.4s linear infinite}
+@keyframes scan{from{top:-30%}to{top:100%}}
+.rs{border-style:solid;text-shadow:none}.rs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rs .cap{position:absolute;left:0;bottom:0;padding:3px 10px;background:rgba(5,8,5,.8);color:var(--g);font-size:13px;z-index:2}
+.rs .edge{position:absolute;left:0;right:0;height:2px;background:var(--gl);box-shadow:0 0 10px var(--g);z-index:2}
+.ubox{position:absolute;left:0;right:0;bottom:24px;border:2px solid var(--g);padding:26px 32px;opacity:0;transform:scale(.97)}
+.glitch{text-shadow:-3px 0 #FF7A1A,3px 0 #6FE0FF,0 0 8px rgba(51,255,102,.5)}
+.slice{position:absolute;left:0;right:0;background:var(--navy);border-top:4px solid var(--blue);display:none;align-items:center;padding:0 90px;gap:24px;z-index:6;text-shadow:none;font:600 15px 'Exo 2',sans-serif;color:var(--sky);letter-spacing:2px;overflow:hidden}
+.slice i{font:italic 900 30px 'Saira Condensed',sans-serif;color:#fff;background:var(--org);padding:2px 16px;transform:skewX(-10deg);letter-spacing:0}
+</style>
+<section id="term" class="layer">
+  <div class="bar"><span>CXR_OS v2026.12.0 — tty1</span><span id="cwd">cxr@uk:~$</span><span id="clock"></span></div>
+
+  <style>
+  #hold{position:absolute;left:0;right:0;top:70px;bottom:0;background:#050805;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .45s;overflow:hidden}
+  #hold.off{opacity:0;pointer-events:none}
+  #globe b{color:var(--g);font-weight:600}
+  #gcv{width:390px;height:390px;margin:0 0 10px;will-change:transform}
+  #hold .big{will-change:opacity}
+  #hold .roll{position:absolute;left:0;right:0;height:160px;background:linear-gradient(transparent,rgba(51,255,102,.07),transparent);animation:roll 7s linear infinite}
+  @keyframes roll{from{top:-160px}to{top:100%}}
+  #hold .big{font:400 160px/.9 'VT323',monospace;color:var(--g);text-shadow:0 0 18px rgba(51,255,102,.55)}
+  @keyframes flick{0%,100%{opacity:1}47%{opacity:1}48%{opacity:.75}49%{opacity:1}83%{opacity:.9}84%{opacity:1}}
+  </style>
+  <div id="hold">
+    <canvas id="gcv" role="img" aria-label="Rotating ASCII globe"></canvas>
+    <pre id="globe" aria-hidden="true" style="display:none;margin:0 0 10px;font:600 13px/13px 'IBM Plex Mono',monospace;color:#1E7A3A;text-shadow:none"></pre>
+    <div class="big">CAMPUS-XR</div>
+    <div style="font:400 40px/1.1 'VT323',monospace;color:var(--gl)">DEV TEAM · 2026 YEAR IN REVIEW</div>
+    <div class="dim" id="uptime" style="margin-top:6px"></div>
+    <div style="margin-top:34px;font-size:20px;color:var(--g)">PRESS ANY KEY TO BOOT <span class="cur" id="hcur" style="animation:none"></span></div>
+  </div>
+
+  <div class="page" id="pBoot">
+    <div id="tBoot"></div>
+    <div class="foot" id="fBoot"><span>▼ SCROLL OR PRESS → TO CONTINUE</span></div>
+  </div>
+
+  <div class="page" id="pStats">
+    <div id="tStats1"></div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:8px">
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div class="tiles" id="tiles"></div>
+        <div id="bars"></div>
+        <div class="dim" style="font-size:13px" id="sampleA"></div>
+      </div>
+      <div class="win" id="win">
+        <div class="wt"><span>$ ls ./build/art/ · modelled by Gav</span><span>render_preview.exe</span></div>
+        <div style="padding:14px;display:flex;flex-direction:column;gap:12px">
+          <div class="shot rs" style="height:250px" data-r="0"></div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+            <div class="shot rs" style="height:120px" data-r="1"></div>
+            <div class="shot rs" style="height:120px" data-r="2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;border-top:1px solid #154D24;padding-top:12px" id="gitWrap"><div id="tGit"></div></div>
+  </div>
+
+  <div class="page" id="pUp">
+    <div id="tIssues"></div>
+    <div class="ubox" id="ubox">
+      <div id="tUp"></div>
+      <div class="dim" id="wait" style="margin-top:10px;opacity:0"><span style="animation:blink 1.2s steps(1) infinite">[ press → or scroll to install ]</span></div>
+      <div style="display:flex;gap:20px;align-items:center;margin-top:10px;opacity:0" id="prog"><span id="pbar"></span><span id="ptxt"></span></div>
+    </div>
+  </div>
+
+  <div class="slice" id="s1"><i>Headrush Arena</i><span>BOOT SEQUENCE INITIATED · LOADING PROFILE</span></div>
+  <div class="slice" id="s2"></div>
+  <div class="slice" id="s3"><span>CAMPUS-XR · SQUAD ONLINE</span></div>
+</section>
+
+<div id="flash" class="layer" style="background:#BFE0FF;opacity:0;pointer-events:none;z-index:20"></div>
+
+<style>
+#hra{display:none;background:radial-gradient(ellipse at 50% 35%,#13306B 0%,#070E22 60%);font-family:'Exo 2',system-ui,sans-serif;color:#fff}
+#hra::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-60deg,rgba(60,140,255,.05) 0 2px,transparent 2px 40px);animation:drift 12s linear infinite}
+@keyframes drift{to{background-position:200px 0}}
+.sc{font-family:'Saira Condensed',sans-serif;font-style:italic;text-transform:uppercase;white-space:nowrap}
+.fr{position:absolute;background:var(--blue);padding:4px;clip-path:polygon(28px 0,100% 0,100% calc(100% - 36px),calc(100% - 36px) 100%,0 100%,0 28px);display:flex}
+.fi{flex-grow:1;background:var(--navy);clip-path:polygon(26px 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%,0 26px);display:flex;flex-direction:column}
+.sk{transform:skewX(-10deg)}.sk>*{transform:skewX(10deg)}
+.card{flex:1 1 0;background:rgba(255,255,255,.05);display:flex}
+.card>div{display:flex;align-items:center;gap:16px;padding:0 22px;width:100%}
+.card b{display:block;font:italic 800 40px/1 'Saira Condensed',sans-serif}
+.card span{font-size:16px;font-weight:600;color:var(--sky)}
+.pn{background:var(--panel);box-shadow:inset 0 0 0 2px var(--edge)}
+.chip{padding:8px 12px;background:rgba(255,255,255,.05);font:italic 800 22px 'Saira Condensed',sans-serif;text-transform:uppercase}
+.lr{height:52px;display:flex;align-items:center;padding:0 26px}
+.md{min-width:46px;height:34px;display:flex;align-items:center;justify-content:center;font:italic 800 24px 'Saira Condensed',sans-serif;transform:skewX(-10deg)}
+.av{width:34px;height:34px}
+.tb{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px 0 20px}
+.tb .sc{font-weight:900;font-size:26px;flex-grow:1;overflow:hidden;text-overflow:ellipsis}
+.or{height:52px;display:flex;align-items:center;gap:10px;padding:0 12px 0 16px;background:rgba(255,255,255,.05)}
+.or span:first-child{flex-grow:1;font-size:18px;font-weight:600;white-space:nowrap}
+.or span:last-child{font-size:13px;font-weight:700;color:var(--lab)}
+.open{height:52px;display:flex;align-items:center;padding:0 16px;font-size:17px;color:#6F84B3;box-shadow:inset 0 0 0 2px var(--panel)}
+.fact{display:flex;flex-direction:column;gap:2px;padding:8px 14px;background:rgba(255,255,255,.05)}
+.fact span:first-child{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--lab)}
+.fact span:last-child{font-size:18px;font-weight:600;color:#D6E2F7}
+.q{min-height:92px;background:rgba(255,255,255,.05)}
+.q>div{display:flex;flex-direction:column;justify-content:center;gap:4px;height:100%;padding:12px 20px 12px 22px}
+.q b{font:italic 900 34px/1 'Saira Condensed',sans-serif}
+.q span{font-size:14px;line-height:1.35;font-weight:600;color:var(--sky)}
+.anim{opacity:0}
+#tog{width:104px;height:54px;border:0;border-radius:999px;padding:5px;display:flex;background:#22366A;box-shadow:inset 0 0 0 2px var(--edge);transition:all .3s}
+#tog span{width:44px;height:44px;border-radius:50%;background:#fff;transition:transform .3s}
+#tog.on{background:#2BA84A;box-shadow:inset 0 0 0 2px #7CE38E}#tog.on span{transform:translateX(50px)}
+#go{height:76px;border:0;cursor:pointer;color:var(--lab);background:#22366A;box-shadow:inset 0 -5px 0 #22366A;font:italic 900 34px 'Saira Condensed',sans-serif;text-transform:uppercase;transition:background .3s,color .3s}
+#go.on{color:#fff;background:var(--org);box-shadow:inset 0 -5px 0 var(--orgd);animation:pulse 1.4s ease-in-out infinite}
+#go:focus-visible{outline:3px solid #6FE0FF;outline-offset:4px}
+@keyframes pulse{50%{filter:brightness(1.18);box-shadow:inset 0 -5px 0 var(--orgd),0 0 30px rgba(255,122,26,.6)}}
+</style>
+<section id="hra" class="layer">
+  <img id="crest" src="crest.webp" alt="Headrush Arena" style="position:absolute;left:50%;top:0;height:230px;width:auto;z-index:4;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55));opacity:0">
+
+  <div id="wLaunch" class="layer">
+    <div class="fr" style="left:0;top:120px;width:1440px;height:780px">
+      <div class="fi" style="padding:32px 48px 40px;gap:26px">
+        <div style="display:flex;gap:40px;height:340px;flex-shrink:0">
+          <div style="width:320px;display:flex;flex-direction:column;gap:12px" id="lcards"></div>
+          <div style="flex-grow:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:14px">
+            <div class="sk anim" id="oblock" style="width:580px;height:124px;background:var(--org);box-shadow:inset 0 -6px 0 var(--orgd)">
+              <div style="display:flex;height:100%;align-items:center;justify-content:space-between;padding:0 40px">
+                <div style="display:flex;flex-direction:column"><span class="sc" style="font-weight:900;font-size:66px;line-height:.95">We shipped it</span><span style="font-size:19px;font-weight:600;color:#FFF1E6" id="relLine"></span></div>
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px">
+              <div class="sk anim bb" style="width:283px;height:80px;background:#1470C2;box-shadow:inset 0 -5px 0 #0B4E8E"><div style="display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center"><span class="sc" style="font-weight:800;font-size:30px;line-height:1">Meta Quest Store</span><span style="font-size:14px;font-weight:700;color:#7CE38E;letter-spacing:.08em">● LIVE</span></div></div>
+              <div class="sk anim bb" style="width:283px;height:80px;background:#1470C2;box-shadow:inset 0 -5px 0 #0B4E8E"><div style="display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center"><span class="sc" style="font-weight:800;font-size:30px;line-height:1">SideQuest</span><span style="font-size:14px;font-weight:700;color:#7CE38E;letter-spacing:.08em">● LIVE</span></div></div>
+            </div>
+          </div>
+          <div style="width:320px;display:flex;flex-direction:column;gap:14px">
+            <div class="sk pn anim rc" style="height:84px;flex-shrink:0"><div style="display:flex;align-items:center;gap:16px;height:100%;padding:0 20px">
+              <div class="sc" style="width:56px;height:56px;background:#1470C2;box-shadow:inset 0 0 0 3px var(--org);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px">CXR</div>
+              <div><div class="sc" style="font-weight:800;font-size:30px;line-height:1;text-transform:none">Campus-XR</div><div style="font-size:16px;font-weight:600;color:#7CE38E">● Squad online</div></div>
+            </div></div>
+            <div class="pn anim rc" style="flex-grow:1;display:flex;flex-direction:column;gap:10px;padding:16px 20px">
+              <span class="sc" style="align-self:flex-start;padding:2px 12px;background:var(--org);font-weight:800;font-size:17px">Modes shipped</span>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><span class="chip">TDM</span><span class="chip">FFA</span><span class="chip">PvE</span><span class="chip" style="color:#FFB070">Mind Tap</span></div>
+              <span style="font-size:15px;font-weight:600;color:#7CE38E">● Live on Quest · in active development</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="anim lrh" style="display:flex;height:28px;padding:0 26px;font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--lab)"><span style="width:90px">RANK</span><span style="width:380px">AWARD</span><span style="flex-grow:1">PLAYER</span><span>SCORE</span></div>
+          <div id="lrows" style="display:flex;flex-direction:column;gap:8px"></div>
+          <div style="font-size:13px;color:var(--lab)">Award scores are sample numbers · edit them in content.txt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+  .sq{flex:1 1 0;display:flex;flex-direction:column;background:var(--panel);box-shadow:inset 0 0 0 2px var(--edge);transition:box-shadow .2s}
+  .sq.sel{box-shadow:inset 0 0 0 3px var(--org),0 0 24px rgba(255,122,26,.35)}
+  .por{flex:1 1 auto;min-height:200px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+  .por img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+  .ini{position:absolute;left:10px;top:10px;font:italic 900 22px/1 'Saira Condensed',sans-serif;background:rgba(12,22,51,.55);padding:4px 10px;transform:skewX(-10deg)}
+  .lu{position:absolute;left:0;right:0;top:40%;text-align:center;font:italic 900 27px/1 'Saira Condensed',sans-serif;color:#FFC93A;text-shadow:0 0 18px rgba(255,201,58,.8),0 3px 0 #3A2800;opacity:0}
+  .sqb{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px}
+  .sqn{font:italic 900 30px/1 'Saira Condensed',sans-serif;text-transform:uppercase;white-space:nowrap}
+  .sqc{align-self:flex-start;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .lv{display:flex;align-items:baseline;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--lab)}
+  .lv b{font:italic 900 30px/1 'Saira Condensed',sans-serif;color:#fff;letter-spacing:0}
+  .xp{height:8px;background:#22366A;position:relative}.xp i{position:absolute;left:0;top:0;bottom:0;background:#FFC93A}
+  .st{display:flex;flex-direction:column;gap:4px}.st span{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--sky)}
+  .st div{height:8px;background:#22366A}.st div i{display:block;height:100%}
+  .unl{font-size:13px;font-weight:700;color:#7CE38E;line-height:1.3;opacity:0;min-height:32px}
+  </style>
+  <div id="wSquad" class="layer" style="display:none">
+    <div class="fr" style="inset:0">
+      <div class="fi" style="padding:34px 52px 44px 56px;gap:24px">
+        <div style="display:flex;align-items:center;gap:22px" class="anim" id="shead">
+          <div class="sk pn" style="width:68px;height:64px;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></div>
+          <div style="flex-grow:1"><div class="sc" style="font-weight:900;font-size:54px;line-height:.95">Squad select</div><div style="font-size:18px;color:var(--sky)" id="ssub"></div></div>
+          <div class="pn" style="display:flex;flex-direction:column;align-items:flex-end;padding:6px 20px"><span style="font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--lab)">SEASON</span><span class="sc" style="font-weight:800;font-size:34px;color:#FFB070;line-height:1">2026 → 2027</span></div>
+        </div>
+        <div style="flex-grow:1;display:flex;gap:14px;align-items:stretch;min-height:0" id="squad"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="wLobby" class="layer" style="display:none">
+    <div class="fr" style="inset:0">
+      <div class="fi" style="padding:34px 52px 44px 56px;gap:24px">
+        <div style="display:flex;align-items:center;gap:22px" class="anim" id="lhead">
+          <div class="sk pn" style="width:68px;height:64px;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></div>
+          <div style="flex-grow:1"><div class="sc" style="font-weight:900;font-size:54px;line-height:.95">Season 2027 lobby</div><div style="font-size:18px;color:var(--sky)" id="mission"></div></div>
+          <div class="pn" style="display:flex;flex-direction:column;align-items:flex-end;padding:6px 20px"><span style="font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--lab)">SEASON CODE</span><span class="sc" style="font-weight:800;font-size:34px;letter-spacing:.12em;color:#FFB070;line-height:1">2027</span></div>
+        </div>
+        <div style="flex-grow:1;display:flex;gap:34px;min-height:0">
+          <div style="width:840px;flex-shrink:0;display:flex;flex-direction:column;gap:22px">
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px" id="teams"></div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--lab)" class="anim qh">SEASON TRACK</div>
+              <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px" id="quarters"></div>
+            </div>
+          </div>
+          <div class="pn anim" id="settings" style="flex-grow:1;display:flex;flex-direction:column;gap:14px;padding:22px 26px">
+            <div style="font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--lab)">SEASON SETTINGS</div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px" id="facts"></div>
+            <div style="display:flex;align-items:center;gap:16px;margin-top:auto;padding:10px 16px;background:var(--navy)">
+              <div style="flex-grow:1;display:flex;flex-direction:column"><span class="sc" style="font-weight:800;font-size:26px;line-height:1.05">I'm ready</span><span style="font-size:15px;color:var(--sky)" id="rnote">Waiting on the squad…</span></div>
+              <span class="sc" style="font-weight:800;font-size:24px;color:var(--lab)" id="rstate">OFF</span>
+              <button type="button" id="tog" role="switch" aria-checked="false" aria-label="Ready"><span></span></button>
+            </div>
+            <button type="button" id="go" class="sk"><span style="display:flex;align-items:center;justify-content:center;gap:12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg><span id="golab">Waiting for squad</span></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#cd{display:none;z-index:30;background:rgba(7,14,34,.92);place-items:center;text-align:center}
+#cd .n{font:italic 900 260px/1 'Saira Condensed',sans-serif;color:#fff;text-shadow:0 0 40px rgba(60,140,255,.8)}
+#cd .t{font:italic 900 56px/1 'Saira Condensed',sans-serif;text-transform:uppercase;color:#FFB070}
+#again{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:2;height:60px;padding:0 30px;border:0;cursor:pointer;background:#1470C2;color:#fff;box-shadow:inset 0 -5px 0 #0B4E8E;font:italic 800 26px 'Saira Condensed',sans-serif;text-transform:uppercase}
+</style>
+<div id="cd" class="layer"><canvas id="fx" width="1440" height="900" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><div id="cdIn" style="position:relative"></div></div>
+</div>
+
+<style>
+#hud{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:14px;font:600 13px 'Exo 2',sans-serif;color:#8FA8D6;z-index:50}
+#hud button{width:14px;height:14px;padding:0;border:2px solid #8FA8D6;background:transparent;transform:skewX(-10deg);cursor:pointer}
+#hud button.on{background:#FF7A1A;border-color:#FF7A1A}
+#hud button:focus-visible{outline:2px solid #6FE0FF;outline-offset:3px}
+</style>
+<div id="hud"></div>
+</div>
+
+<script>
+(async () => {
+/* ===== DATA: built-in defaults. The real content lives in content.txt next to this page and replaces these on load. ===== */
+const DATA = {
+  features: [
+    '+ Campus Whiteboard: our centralised infinite whiteboard',
+    '+ Campus Pulse: a real-time data tracking dashboard',
+    '+ Squash: a huge success across all users',
+    '+ Teaching Assistant: our first 2.0 AI feature',
+    '+ WebGL: proving to be invaluable to customers',
+    '+ Greece & Egypt: our biggest and best environments!',
+    '+ Headrush Arena released on Quest'
+  ],
+  fixes: [
+    ['* Increased Campus-XR stability', ''],
+    ['* Built a robust YT streaming service', ''],
+    ['* Long-awaited wormhole. ', 'No. More. Black. Screens.'],
+    ['* Improvements to source control and build deployment', '']
+  ],
+  build: [ // commits are real; polygons, assets and bugs are sample numbers
+    { label: 'POLYGONS MODELLED', to: 2480000 },
+    { label: 'ART ASSETS CREATED', to: 312 },
+    { label: 'COMMITS PUSHED', to: 1501 },
+    { label: 'BUGS SQUASHED', to: 860 }
+  ],
+  credits: [['art', 'Gav'], ['backend', 'Tony, Cameron'], ['code', 'Josh, Ethan, Levent'], ['design & QA', 'Trevor']],
+  byProject: [['Headrush Arena', 932 / 1501, 932], ['Campus-XR platform', 569 / 1501, 569]], // [name, bar fill, commits]
+  byAssets: [['Headrush Arena', 170 / 1394, 170], ['Campus-XR platform', 1224 / 1394, 1224]],
+  warnings: '[00]',
+  issues: [
+    ['[PATCHING]', 'Headrush Arena: a huge milestone but financially a failure.'],
+    ['[ONGOING] ', 'Continued YT issues.'],
+    ['[LEARNED] ', 'First negative customer review.'],
+    ['[REOPENED]', '“Take others” issues, in 2026!']
+  ],
+  release: 'Headrush Arena launched [RELEASE DATE]',
+  launch: [['Game modes shipped', 4], ['Live leaderboards', 6], ['Patches since launch', '[00]']], // a number counts up; text shows as written
+  changelog: 'Headrush Arena updates · growing the player base · [2027 HEADLINE TARGET]',
+  awards: [
+    ['Most polygons pushed', 'Gav', 2480000, '#7A3CC2', true],
+    ['Most stutters squashed', 'Josh', 14, '#1470C2'],
+    ['[AWARD NAME]', '[Team member]', 120, '#1FA37A'],
+    ['[AWARD NAME]', '[Team member]', 87, '#C27A14']
+  ],
+  mission: '[ONE-LINE MISSION FOR THE YEAR] · 12 months · UK',
+  teams: [
+    { name: 'Headrush Arena', bg: '#1470C2', sh: '#0B4E8E', rows: ['Keep shipping updates', 'Grow the player base', ['Steam Frame port', 'lock'], ['PS VR port', 'lock']], open: 1 },
+    { name: 'Campus-XR platform', bg: '#FF7A1A', sh: '#C24E00', rows: ['[PLATFORM TARGET 1]', '[PLATFORM TARGET 2]', '[PLATFORM TARGET 3]'], open: 2 }
+  ],
+  renders: [['renders/squash.jpg', 'Squash court'], ['renders/egypt.jpg', 'Egypt'], ['renders/greece.jpg', 'Greece']],
+  squad: [],
+  quarters: ['[Q1 MILESTONE]', '[Q2 MILESTONE]', '[Q3 MILESTONE]', '[Q4 MILESTONE]'],
+  facts: [['MODE', 'Co-op'], ['MAP', '2027'], ['LENGTH', '12 months'], ['SQUAD', '[N] devs'], ['PLATFORMS', 'Quest · Steam Frame & PS VR locked', 1], ['DIFFICULTY', 'Hard (bring snacks)', 1]]
+};
+
+/* ===== load content.txt ===== */
+const TEAM_COL = [['#1470C2', '#0B4E8E'], ['#FF7A1A', '#C24E00'], ['#7A3CC2', '#52248A']];
+const AV_COL = ['#7A3CC2', '#1470C2', '#1FA37A', '#C27A14'];
+const num = (v) => { const n = Number(String(v).replace(/,/g, '')); return v !== '' && !isNaN(n) ? n : v; };
+/* built-in copy of content.txt, used if the file can't be read (e.g. index.html opened by double-click) */
+const FALLBACK = `# ==========================================================
+#  CXR 2026 RECAP — EDITABLE CONTENT
+#  Edit this file, save, and refresh the page.
+#
+#  Rules:
+#   - Lines starting with # are notes and are ignored.
+#   - [Section names] must stay exactly as they are.
+#   - Use | to split a line into parts (e.g. label | value).
+#   - Numbers count up on screen; text shows as written.
+# ==========================================================
+
+
+# ---------- PAGE 1: BUILD REPORT ----------
+
+# Up to 4. Label | number
+[build stats]
+Polygons modelled | 2,477,000
+Art assets created | 1,540
+Textures created | 3,850
+Commits pushed | 1,501
+
+# Project | commits (bars are sized automatically)
+[commits by project]
+Headrush Arena | 932
+Campus-XR platform | 569
+
+# Project | art assets (bars are sized automatically)
+[assets by project]
+Headrush Arena | 170
+Campus-XR platform | 1,224
+
+# Image file | caption. Up to 3; the first is the big one at the top.
+# Put the images in a "renders" folder next to index.html.
+[renders]
+renders/squash.jpg | Squash court
+renders/egypt.jpg | Egypt
+renders/greece.jpg | Greece
+
+# Role | names (shown in this order)
+[credits]
+art | Gav
+backend | Tony, Cameron
+code | Josh, Ethan, Levent
+design, SFX & QA | Trevor
+
+
+# ---------- PAGE 2: PATCH NOTES ----------
+
+[features]
+Campus Whiteboard: our centralised infinite whiteboard
+Campus Pulse: a real-time data tracking dashboard
+Squash: a huge success across all users
+Teaching Assistant: our first 2.0 AI feature
+WebGL: proving to be invaluable to customers
+Greece & Egypt: our biggest and best environments!
+Long-awaited wormhole. No. More. Black. Screens.
+Headrush Arena released on Quest
+Headrush Arena: huge post release updates
+
+# Anything after | is highlighted in brighter green.
+[bugs]
+Increased Campus-XR stability
+Built a robust YT streaming service
+Improvements to source control and build deployment
+The elusive shooting bug in KS
+
+
+# ---------- PAGE 3: KNOWN ISSUES + UPGRADE ----------
+
+# Status | description  (status is shown in [BRACKETS])
+[issues]
+PATCHING | Headrush Arena: did hit financial targets
+ONGOING | Continued YT issues.
+LEARNED | First negative customer review.
+REOPENED | “Take others” issues, in 2026!
+
+
+# ---------- PAGE 4: SQUAD SELECT ----------
+
+# One line per person (up to 8), shown left to right.
+# Name | Class | Level | Stat:score, Stat:score, Stat:score (scores 0-10) | 2027 unlock | photo (optional)
+# Everyone levels up by one on screen. Class colours: Art = purple, Backend = teal,
+# Code = blue, Design/SFX/QA = orange. For a photo, put e.g. team/gav.jpg next to index.html.
+[squad]
+Gav | Art | 26 | Modelling:10, Texturing:9, Poly count:10 | [2027 UNLOCK] | team/gav.jpg
+Cameron | Backend | 26 | Endpoints:8, Data:8, Speed:9 | [2027 UNLOCK]
+Tony | Backend | 26 | APIs:9, Databases:9, Uptime:9 | [2027 UNLOCK]
+Ethan | Code | 26 | Gameplay:8, Debugging:8, Snacks:7 | [2027 UNLOCK] | team/ethan.jpg
+Josh | Code | 26 | Unity:9, Networking:8, Caffeine:9 | [2027 UNLOCK] | team/josh.jpg
+Trevor | Design, SFX & QA | 26 | Level design:8, Sound:9, Bug hunting:10 | [2027 UNLOCK] | team/trevor.jpg
+
+
+# ---------- PAGE 5: 2027 LOBBY ----------
+
+# Two teams. The name after "team" is shown on the band.
+# Add "| locked" to show a goal as locked.
+# "open slots | N" adds empty rows.
+[team Headrush Arena]
+Keep shipping updates
+Grow the player base
+Season pass
+Steam Frame port | locked
+PS VR port | locked
+open slots | 1
+
+[team Campus-XR platform]
+Language/Learning Lab
+Science Lessons
+Builder Assets
+Project upgrade
+Upgrade all AI components
+open slots | 1
+
+# Four lines, Q1 to Q4
+[quarters]
+Launch our first AI 2.0 feature
+Upgrade to Unity 7
+Complete portal endpoint integration
+Release more AI 2.0 features
+
+# Label | value
+[season settings]
+Mode | Co-op
+Map | 2027
+Length | 12 months
+Squad | 6 devs
+Platforms | Quest
+Difficulty | Hard (bring snacks)
+
+
+# ---------- ONE-LINERS ----------
+
+[settings]
+lobby subtitle | [ONE-LINE MISSION FOR THE YEAR] · 12 months · UK
+changelog | Headrush Arena updates · growing the player base · [2027 HEADLINE TARGET]
+warnings | [00]
+`;
+let TEXT;
+try { const res = await fetch('content.txt', { cache: 'no-store' }); if (!res.ok) throw new Error(res.status); TEXT = await res.text(); }
+catch (e) { console.warn('content.txt not loaded, using the built-in copy', e); TEXT = FALLBACK; }
+try {
+  const sec = {}, orig = {}; let cur = null;
+  TEXT.split(/\r?\n/).forEach((raw) => {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) return;
+    const m = line.match(/^\[(.+)\]$/);
+    const SECTIONS = ['features', 'bugs', 'build stats', 'commits by project', 'assets by project', 'credits', 'issues', 'launch stats', 'awards', 'quarters', 'season settings', 'settings', 'squad', 'renders'];
+    if (m && (SECTIONS.includes(m[1].trim().toLowerCase()) || /^team\s/i.test(m[1].trim()))) { cur = m[1].trim().toLowerCase(); orig[cur] = m[1].trim(); sec[cur] = []; return; }
+    if (cur) sec[cur].push(line.split('|').map((x) => x.trim()));
+  });
+  const has = (k) => sec[k] && sec[k].length;
+  const set = {}; (sec.settings || []).forEach(([k, v]) => { set[k.toLowerCase()] = v ?? ''; });
+  if (has('features')) DATA.features = sec.features.map((r) => '+ ' + r.join(' | '));
+  if (has('bugs')) DATA.fixes = sec.bugs.map((r) => ['* ' + r[0] + (r[1] ? ' ' : ''), r[1] || '']);
+  if (has('issues')) DATA.issues = sec.issues.map((r) => r.length > 1 ? [('[' + r[0].toUpperCase() + ']').padEnd(10), r.slice(1).join(' | ')] : [''.padEnd(10), r[0]]);
+  if (has('build stats')) DATA.build = sec['build stats'].slice(0, 4).map((r) => ({ label: r[0].toUpperCase(), to: num(r[1]) }));
+  if (has('assets by project')) { const tot = sec['assets by project'].reduce((a, r) => a + (Number(num(r[1])) || 0), 0) || 1; DATA.byAssets = sec['assets by project'].map((r) => [r[0], (Number(num(r[1])) || 0) / tot, Number(num(r[1])) || 0]); }
+  if (has('commits by project')) { const tot = sec['commits by project'].reduce((a, r) => a + (Number(num(r[1])) || 0), 0) || 1; DATA.byProject = sec['commits by project'].map((r) => [r[0], (Number(num(r[1])) || 0) / tot, Number(num(r[1])) || 0]); }
+  if (has('credits')) DATA.credits = sec.credits.map((r) => [r[0], r[1] || '']);
+  if (has('launch stats')) DATA.launch = sec['launch stats'].slice(0, 3).map((r) => [r[0], num(r[1] ?? '')]);
+  if (has('awards')) DATA.awards = sec.awards.slice(0, 4).map((r, i) => [r[0], r[1] || '', Number(num(r[2])) || 0, AV_COL[i], (r[3] || '').toLowerCase() === 'mvp']);
+  const teams = Object.keys(sec).filter((k) => k.startsWith('team ')).slice(0, 2);
+  if (teams.length) DATA.teams = teams.map((k, i) => {
+    const rows = [], name = orig[k].slice(5).trim(); let open = 0;
+    sec[k].forEach((r) => { if (r[0].toLowerCase() === 'open slots') open = Number(r[1]) || 0; else rows.push((r[1] || '').toLowerCase() === 'locked' ? [r[0], 'lock'] : r[0]); });
+    return { name, bg: TEAM_COL[i][0], sh: TEAM_COL[i][1], rows, open };
+  });
+  if (has('squad')) DATA.squad = sec.squad.slice(0, 8).map((r) => ({
+    name: r[0], cls: r[1] || '', lvl: Number(num(r[2])) || 1,
+    stats: (r[3] || '').split(',').map((x) => x.split(':').map((y) => y.trim())).filter((x) => x[0]).slice(0, 3).map(([k, v]) => [k, Math.max(0, Math.min(10, Number(v) || 0))]),
+    unlock: r[4] || '', photo: r[5] || ''
+  }));
+  if (has('renders')) DATA.renders = sec.renders.slice(0, 3).map((r) => [r[0], r[1] || '']);
+  if (has('quarters')) DATA.quarters = sec.quarters.slice(0, 4).map((r) => r.join(' · '));
+  if (has('season settings')) DATA.facts = sec['season settings'].map((r) => [r[0].toUpperCase(), r[1] || '', (r[1] || '').length > 16 ? 1 : 0]);
+  if (set['release line'] !== undefined) DATA.release = set['release line'];
+  if (set['lobby subtitle'] !== undefined) DATA.mission = set['lobby subtitle'];
+  if (set['changelog'] !== undefined) DATA.changelog = set['changelog'];
+  if (set['warnings'] !== undefined) DATA.warnings = set['warnings'];
+} catch (e) { console.warn('content could not be parsed, using defaults', e); }
+
+/* ===== helpers ===== */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const cl = (x) => Math.max(0, Math.min(1, x));
+const sm = (a, b, p) => cl((p - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eb = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const fmt = (n, d) => n.toLocaleString('en-GB', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#clock').textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+
+
+/* ===== terminal typer ===== */
+const L = (cls, ...parts) => ({ cls, parts: parts.map((p) => (Array.isArray(p) ? p : [p, ''])) });
+const cursor = document.createElement('span'); cursor.className = 'cur';
+function typer(el, lines) {
+  let total = 0;
+  const spans = [];
+  lines.forEach((l) => {
+    const d = document.createElement('div'); d.className = 'ln ' + l.cls;
+    l.parts.forEach(([t, c]) => {
+      const s = document.createElement('span'); s.className = c; d.appendChild(s);
+      spans.push({ s, t, start: total }); total += t.length;
+    });
+    if (!l.parts.length || l.parts.every((p) => !p[0])) total += 0;
+    total += 6; // pause at line end
+    el.appendChild(d);
+  });
+  let last = -1;
+  return (p, showCur) => {
+    const n = Math.round(cl(p) * total);
+    if (!showCur && el.contains(cursor)) cursor.remove();
+    if (n === last && (!showCur || cursor.parentNode)) return n >= total;
+    last = n;
+    let curAt = null;
+    spans.forEach((o) => {
+      const k = Math.max(0, Math.min(o.t.length, n - o.start));
+      if (o.s.textContent.length !== k) o.s.textContent = o.t.slice(0, k);
+      if (n >= o.start) curAt = o.s;
+    });
+    if (showCur && curAt && cursor.previousSibling !== curAt) curAt.after(cursor);
+    return n >= total;
+  };
+}
+
+/* build terminal pages */
+const OK = ['[ OK ]', 'ok'];
+const tBoot = typer($('#tBoot'), [
+  L('h1 ok', 'PATCH NOTES v2026.12.0'),
+  L('dim', 'Build: Campus-XR Dev Team · Branch: main · Status: ', ['SHIPPED', 'ok']),
+  L('h2 ok', '## NEW FEATURES'),
+  ...DATA.features.map((f) => L('ok', f)),
+  L('h2 ok', '## BIG BUGS FIXED'),
+  ...DATA.fixes.map(([a, b]) => L('ok', a, [b, 'hi']))
+]);
+const tStats1 = typer($('#tStats1'), [
+  L('dim', '> BOOTING CAMPUS-XR DEV TEAM .......................... ', OK),
+  L('dim', '> LOADING 2026.LOG (12 months, 1 team, too much coffee) .. ', OK),
+  L('dim', '> MOUNTING /projects/headrush-arena ...................... ', OK),
+  L('dim', '> MOUNTING /projects/campus-xr-platform .................. ', OK),
+  L('hi', 'cxr@uk:~$ ./build --report --year=2026'),
+  L('h1s ok', 'BUILD REPORT 2026 // CAMPUS-XR')
+]);
+$('#tiles').innerHTML = DATA.build.map((g, i) => `<div class="tile"><span>${esc(g.label)}</span><b data-g="${i}">0</b></div>`).join('');
+$$('.rs').forEach((r) => {
+  const d = DATA.renders[+r.dataset.r];
+  r.innerHTML = d ? `<img src="${esc(d[0])}" alt="${esc(d[1])}"><span class="edge"></span><span class="cap">${esc((d[0].split('/').pop() || ''))} · ${esc(d[1])}</span>` : 'render';
+});
+const BARS = [...DATA.byProject, ...DATA.byAssets];
+const barRow = (b, i) => `<div style="display:flex;gap:16px;white-space:pre"><span style="width:210px">${esc(b[0])}</span><span data-b="${i}"></span><span data-bn="${i}"></span></div>`;
+$('#bars').innerHTML = `<div class="dim">&gt; COMMITS BY PROJECT</div>` + DATA.byProject.map((b, i) => barRow(b, i)).join('')
+  + (DATA.byAssets.length ? `<div class="dim" style="margin-top:8px">&gt; ART ASSETS BY PROJECT</div>` + DATA.byAssets.map((b, i) => barRow(b, i + DATA.byProject.length)).join('') : '');
+const tGit = typer($('#tGit'), [
+  L('dim', '> linking credits ...'),
+  L('ok', DATA.credits.map(([r, n]) => `${r}: ${n}`).join(' · ')),
+  L('ok', ['BUILD SUCCEEDED', 'hi'], ` · 0 errors · ${DATA.warnings} warnings (we don't talk about the warnings)`)
+]);
+const tIssues = typer($('#tIssues'), [
+  L('h2 am', '## KNOWN ISSUES (THE LOWS)'),
+  ...DATA.issues.map(([a, b]) => L('aml', [a + '   ', 'am'], b))
+]);
+const tUp = typer($('#tUp'), [
+  L('hi', '!! SYSTEM UPGRADE AVAILABLE'),
+  L('h1 ok glitch', 'CXR_OS v2027.0'),
+  L('ok', 'Changelog: ' + DATA.changelog),
+  L('ok', 'Install now? [Y/n] ')
+]);
+{ const yk = document.createElement('span'); yk.id = 'yk'; yk.className = 'hi'; $('#tUp').lastElementChild.appendChild(yk); }
+
+/* build HRA */
+$('#relLine').textContent = DATA.release;
+$('#mission').textContent = DATA.mission;
+const icons = [
+  '<rect x="2.5" y="7" width="19" height="11" rx="5.5"></rect><path d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 13.5h.01"></path>',
+  '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"></path><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"></path>',
+  '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"></path>'
+];
+$('#lcards').innerHTML = DATA.launch.map((c, i) => `<div class="card sk anim lcard"><div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFB070" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[i]}</svg><div><b><span class="num" data-k="${i}" style="font:inherit;color:inherit">0</span></b><span>${esc(c[0])}</span></div></div></div>`).join('');
+const MED = [['#FFC93A', '#3A2800'], ['#D6E2F0', '#1B2C4A'], ['#E08A4A', '#2A1400'], ['#22366A', '#fff']];
+$('#lrows').innerHTML = DATA.awards.map((a, i) => `<div class="lr anim lrow" style="background:${a[4] ? '#1F3D7A' : (i % 2 ? 'rgba(255,255,255,.03)' : 'rgba(255,255,255,.07)')};${a[4] ? 'box-shadow:inset 0 0 0 2px #FF7A1A' : ''}"><span style="width:90px;display:flex"><span class="md" style="background:${MED[i][0]};color:${MED[i][1]}">${i + 1}</span></span><span style="width:380px;font-size:20px;font-weight:600;color:#D6E2F7">${esc(a[0])}</span><span style="flex-grow:1;display:flex;align-items:center;gap:12px"><span class="av" style="background:${a[3]}"></span><span style="font-size:22px;font-weight:${a[4] ? 700 : 500}">${esc(a[1])}</span>${a[4] ? '<span style="padding:2px 10px;background:#FF7A1A;font-size:14px;font-weight:700;letter-spacing:.06em">MVP</span>' : ''}</span><span class="sc" style="font-weight:800;font-size:28px;text-transform:none"><span class="num" data-a="${i}">0</span></span></div>`).join('');
+$('#teams').innerHTML = DATA.teams.map((t) => `<div style="display:flex;flex-direction:column;gap:6px"><div class="tb anim tband" style="background:${t.bg};box-shadow:inset 0 -4px 0 ${t.sh}"><span class="sc">${esc(t.name)}</span><span class="sc" style="font-weight:800;font-size:24px;font-style:normal;flex-shrink:0">0/${t.rows.length}</span></div>${t.rows.map((r) => Array.isArray(r) ? `<div class="or anim trow" style="box-shadow:inset 0 0 0 2px #2A4A8E"><span style="color:#B9C8E6">${esc(r[0])}</span><span style="color:#FFB070;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>UNLOCKS IF IT TAKES OFF</span></div>` : `<div class="or anim trow"><span>${esc(r)}</span><span>NOT READY</span></div>`).join('')}${'<div class="open anim trow">Open slot</div>'.repeat(t.open)}</div>`).join('');
+$('#quarters').innerHTML = DATA.quarters.map((q, i) => `<div class="q sk anim qq" style="${i ? '' : 'background:#1F3D7A;box-shadow:inset 0 0 0 2px #6FE0FF'}"><div><b>Q${i + 1}</b><span>${esc(q)}</span></div></div>`).join('');
+const CLASS_COL = (c) => /art/i.test(c) ? '#7A3CC2' : /back/i.test(c) ? '#1FA37A' : /design|qa|sfx/i.test(c) ? '#FF7A1A' : '#1470C2';
+$('#ssub').textContent = `Campus-XR dev team · ${DATA.squad.length} players · levelling up for 2027`;
+$('#squad').innerHTML = DATA.squad.map((m, i) => {
+  const col = CLASS_COL(m.cls), ini = m.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+  return `<div class="sq anim" data-i="${i}">
+    <div class="por" style="background:${col}">
+      <svg width="176" height="200" viewBox="0 0 150 170" aria-hidden="true"><circle cx="75" cy="62" r="34" fill="rgba(12,22,51,.38)"></circle><path d="M10 170c4-44 32-64 65-64s61 20 65 64z" fill="rgba(12,22,51,.38)"></path></svg>
+      ${m.photo ? `<img src="${esc(m.photo)}" alt="">` : ''}
+      <span class="ini">${esc(ini)}</span><span class="lu">LEVEL UP!</span>
+    </div>
+    <div class="sqb">
+      <span class="sqn">${esc(m.name)}</span>
+      <span class="sqc" style="background:${col}">${esc(m.cls)}</span>
+      <div class="lv">LVL <b data-lv="${i}">${m.lvl}</b></div>
+      <div class="xp"><i data-xp="${i}"></i></div>
+      ${m.stats.map(([k, v], j) => `<div class="st"><span>${esc(k)}<em style="font-style:normal" data-sv="${i}-${j}">0</em></span><div><i data-sb="${i}-${j}" style="width:0;background:${col}"></i></div></div>`).join('')}
+      <div class="unl" data-ul="${i}">${m.unlock ? 'UNLOCKED: ' + esc(m.unlock) : ''}</div>
+    </div></div>`;
+}).join('');
+$('#facts').innerHTML = DATA.facts.map((f) => `<div class="fact" style="${f[2] ? 'grid-column:span 2' : ''}"><span>${esc(f[0])}</span><span>${esc(f[1])}</span></div>`).join('');
+
+/* ===== scroll map ===== */
+const SEG = [
+  { id: 'stats', len: 2.6, dur: 5 }, { id: 'patch', len: 3, dur: 3.6 }, { id: 'upgrade', len: 2.6, dur: 7 },
+  { id: 'crt', len: 1.1, dur: 1.2 }, { id: 'flash', len: 0.4, dur: 0.45 }, { id: 'squad', len: 2.6, dur: 6.5 }, { id: 'lobby', len: 2.6, dur: 3.2 }
+];
+const cum = [0]; SEG.forEach((s) => cum.push(cum[cum.length - 1] + s.len));
+const TOTAL = cum[cum.length - 1];
+let pos = 0, target = 0, lastT = 0;
+const cd = $('#cd');
+
+let stageScale = 1;
+function fit() {
+  const s = Math.min(innerWidth / 1440, innerHeight / 900); stageScale = s;
+  $('#stage').style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+if (document.fonts) document.fonts.ready.then(() => { atlas = null; });
+
+/* ===== wireframe icosahedron ===== */
+const wc = null;
+const t0 = (1 + Math.sqrt(5)) / 2;
+const V = [[-1, t0, 0], [1, t0, 0], [-1, -t0, 0], [1, -t0, 0], [0, -1, t0], [0, 1, t0], [0, -1, -t0], [0, 1, -t0], [t0, 0, -1], [t0, 0, 1], [-t0, 0, -1], [-t0, 0, 1]];
+const E = [];
+for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) { const d = V[i].map((v, k) => v - V[j][k]); if (Math.abs(Math.hypot(...d) - 2) < 0.01) E.push([i, j]); }
+/* ===== ASCII globe (land mask 128x64, one hex row per latitude band) ===== */
+const LAND = '00000000000000000000000000000000,00000000000000000000000000000000,000000000f00fe000000000000000000,000000035effff8003d0080040000000,0000022072ffff80040000000c000000,00000100400fff8000000803fe000000,00000be2b80fff00000030fffffc3800,07fefc97a703fe0007f8434ffffffff7,77ffffff8347c06007f5ffffffffffff,13ffffff038380001fffffffffffffff,07fffffc0e0080013dfffffffffffe38,00c0fffe07c000020c7fffffffffc0c0,04007fffefe0000701ffffffffff01c0,00003fffeff0000bffffffffffffe000,00001fffff180001ffffffffffffc000,00000fffffc00001ffffffffffffa000,00000ffffe000001ebc3ffffffff3000,00000ffffc00000705fffffffffc0000,00000ffff800000708bfffffffcc4000,000007fff8000003f007ffffffc58000,000003ffe0000007f90fffffffe20000,000000fd2000000fffffbfffffe00000,000000781800001ffff7dfffffe00000,000000380000003ffffbf0ffffc00000,000000188800003ffffbf87e7c000000,0000001d8a80003ffffdf03c3c000000,00000001c000003ffffdc0381e000000,000000004000003ffffe00181e000000,0000000025c0001fffffc01004000000,000000000fe0000fffffc00810080000,000000000ffc00001fff800028c00000,000000000ffc00001fff000011cc0000,000000001fff00001ffe000009b10000,000000001fffc0000ffc00000c10f000,000000000ffff00007fc000003807000,000000000fffe00007fc000000000800,0000000007ffc00007fc40000003a000,0000000007ffc0000ffc4000000f3000,0000000001ffc0000ff8c000001ff000,0000000001ff800007f08000007ff810,0000000001ff000007f8800000fffc00,0000000001fe000007f0000000fffc00,0000000001fc000003e00000007ffe00,0000000001f8000001c000000078fc00,0000000003f000000000000000007c00,0000000003f000000000000000002002,0000000003c000000000000000001002,00000000038000000000000000000008,00000000070000000000000000000000,00000000070000000000008000000000,00000000072000000000000000000000,00000000018000000000000000000000,00000000000000000000000000000000,00000000000000000000000000000000,00000000001000000000000000000000,00000000004000000000300009810000,00000000008000000003ff8ffffffe00,0000000007c0000fffffff7ffffffff8,0000018fffc0003fffffffffffffffe0,00bffffff8000fffffffffffffffffc0,001ffffff80787ffffffffffffffff80,007fffffffdffffffffffffffffffff0,ffffffffffffffffffffffffffffffff,ffffffffffffffffffffffffffffffff'.split(',').map((h) => [...h].flatMap((c) => parseInt(c, 16).toString(2).padStart(4, '0').split('').map(Number)));
+const GR = 30, GC = 50, TILT = 0.41, RAMP = '.:-=+*#%@';
+const Lv = (() => { const v = [-0.55, -0.45, 0.7]; const m = Math.hypot(...v); return v.map((x) => x / m); })();
+/* globe: geometry is worked out once; each frame only shifts the longitude */
+const CW = 7.8, CH = 13, GW = GC * CW, GH = GR * CH;
+const CELLS = [];
+for (let i = 0; i < GR; i++) for (let j = 0; j < GC; j++) {
+  const nx = (j + 0.5 - GC / 2) / (GC / 2), ny = (i + 0.5 - GR / 2) / (GR / 2), d = nx * nx + ny * ny;
+  if (d > 1) continue;
+  const nz = Math.sqrt(1 - d);
+  const y2 = ny * Math.cos(TILT) - nz * Math.sin(TILT), z2 = ny * Math.sin(TILT) + nz * Math.cos(TILT);
+  const lat = Math.asin(Math.max(-1, Math.min(1, -y2)));
+  const b = Math.max(0, nx * Lv[0] + ny * Lv[1] + nz * Lv[2]);
+  const ocean = d > 0.86 ? ':' : (b > 0.35 ? (((i + j) % 2) ? '.' : ' ') : (((i * 3 + j) % 4) ? ' ' : '.'));
+  CELLS.push({ i, j, r: Math.min(63, Math.floor((0.5 - lat / Math.PI) * 64)), lon: Math.atan2(nx, z2), land: RAMP[Math.min(RAMP.length - 1, Math.floor((0.15 + b * 0.85) * RAMP.length))], ocean });
+}
+const cellLand = (c, rot) => { const col = ((Math.floor((((c.lon + rot) / (2 * Math.PI)) + 0.5) * 128) % 128) + 128) % 128; return LAND[c.r][col] === 1; };
+/* glyph atlas: each character drawn once per colour, then copied with drawImage */
+let atlas = null, atlasK = 0;
+const GLYPHS_G = RAMP + ':. ';
+function buildAtlas(k) {
+  atlas = document.createElement('canvas'); atlasK = k;
+  const w = Math.ceil(CW * k), h = Math.ceil(CH * k);
+  atlas.width = w * GLYPHS_G.length; atlas.height = h * 2;
+  const x = atlas.getContext('2d');
+  x.scale(k, k); x.font = "600 13px 'IBM Plex Mono', monospace"; x.textBaseline = 'top';
+  [['#1E7A3A', 0], ['#33FF66', 1]].forEach(([col, row]) => {
+    x.fillStyle = col; x.shadowColor = row ? 'rgba(51,255,102,.7)' : 'transparent'; x.shadowBlur = row ? 4 : 0;
+    [...GLYPHS_G].forEach((g, n) => x.fillText(g, n * CW, row * CH));
+  });
+}
+let globeT = -1, lastRot = 0;
+function globe(time) {
+  if (time - globeT < 60) return; globeT = time;
+  const cv = $('#gcv'); if (!cv) return;
+  const k = Math.min(2.5, stageScale * (devicePixelRatio || 1));
+  const bw = Math.round(GW * k), bh = Math.round(GH * k);
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  if (!atlas || atlasK !== k) buildAtlas(k);
+  const x = cv.getContext('2d'), gw = Math.ceil(CW * k), gh = Math.ceil(CH * k);
+  x.clearRect(0, 0, bw, bh);
+  const rot = lastRot = time / 4200;
+  for (let n = 0; n < CELLS.length; n++) {
+    const c = CELLS[n], l = cellLand(c, rot), ch = l ? c.land : c.ocean;
+    if (ch === ' ') continue;
+    x.drawImage(atlas, GLYPHS_G.indexOf(ch) * gw, l ? gh : 0, gw, gh, Math.round(c.j * CW * k), Math.round(c.i * CH * k), gw, gh);
+  }
+}
+/* swap the canvas for the same frame as text, so the characters can fall */
+function globeToText() {
+  const pre = $('#globe'), cv = $('#gcv'); if (!pre || !cv) return;
+  const grid = Array.from({ length: GR }, () => Array.from({ length: GC }, () => [' ', false]));
+  CELLS.forEach((c) => { const l = cellLand(c, lastRot); grid[c.i][c.j] = [l ? c.land : c.ocean, l]; });
+  pre.innerHTML = grid.map((row) => { let o = '', inL = false; row.forEach(([ch, l]) => { if (l !== inL) { o += l ? '<b>' : '</b>'; inL = l; } o += ch; }); return o + (inL ? '</b>' : ''); }).join('\n');
+  pre.style.display = 'block'; cv.style.display = 'none';
+}
+function wire(time, build, ctx = wc, w = 560, h = 230, k = 1) {
+  ctx.clearRect(0, 0, w, h);
+  const a = time / 1400, b = time / 2300;
+  const P = V.map(([x, y, z]) => {
+    let X = x * Math.cos(a) - z * Math.sin(a), Z = x * Math.sin(a) + z * Math.cos(a);
+    let Y = y * Math.cos(b) - Z * Math.sin(b); Z = y * Math.sin(b) + Z * Math.cos(b);
+    const s = 300 * k / (Z + 6); return [w / 2 + X * s * 0.5, h / 2 + Y * s * 0.5];
+  });
+  ctx.strokeStyle = '#33FF66'; ctx.lineWidth = 1.5; ctx.shadowColor = '#33FF66'; ctx.shadowBlur = 8;
+  const n = Math.round(E.length * build);
+  ctx.beginPath(); E.slice(0, n).forEach(([i, j]) => { ctx.moveTo(...P[i]); ctx.lineTo(...P[j]); }); ctx.stroke();
+}
+
+/* ===== render ===== */
+const css = (el, k, v) => { if (!el) return; v = String(v); const c = el.__c || (el.__c = {}); if (c[k] !== v) { c[k] = v; el.style[k] = v; } };
+const txt = (el, v) => { if (!el) return; v = String(v); if (el.__t !== v) { el.__t = v; el.textContent = v; } };
+const show = (el, on) => { const v = on ? 'block' : 'none'; if (el.style.display !== v) el.style.display = v; };
+const enter = (el, p, dx, dy, sk) => {
+  const e = eo(p);
+  css(el, 'opacity', e.toFixed(3));
+  css(el, 'transform', `translate(${((1 - e) * dx).toFixed(1)}px,${((1 - e) * dy).toFixed(1)}px)` + (sk ? ' skewX(-10deg)' : ''));
+};
+const msgs = ['decrypting the future...', 'loading arena...', 'spawning bots...', 'calibrating headsets...', 'nearly there...'];
+let started = false, readyOn = null, goOn = null, jitter = 0;
+
+function render(time) {
+  const P = SEG.map((s, i) => cl((pos - cum[i]) / s.len));
+  let seg = SEG.findIndex((s, i) => pos < cum[i + 1]); if (seg < 0) seg = SEG.length - 1;
+  if (pos > cum[1] && !started) { started = true; }
+
+  /* --- terminal --- */
+  const term = $('#term');
+  show(term, seg <= 3);
+  if (seg <= 3) {
+    show($('#pStats'), seg === 0 && !holding); show($('#pBoot'), seg === 1); show($('#pUp'), seg >= 2);
+    if (holding && !dispersing) {
+      const ph = time % 5000;
+      css($('#hold .big'), 'opacity', ph > 2400 && ph < 2450 ? '0.75' : ph > 4150 && ph < 4200 ? '0.9' : '1');
+      css($('#hcur'), 'visibility', (time % 1000) < 500 ? 'visible' : 'hidden');
+      globe(time); const d = new Date(); txt($('#uptime'), 'uptime: 365 days, ' + [d.getHours(), d.getMinutes(), d.getSeconds()].map((x) => String(x).padStart(2, '0')).join(':')); }
+    txt($('#cwd'), holding ? 'STANDBY' : seg === 0 ? '~/build' : seg === 1 ? 'cxr@uk:~$' : '~/2026.log');
+    if (seg === 1) {
+      const done = tBoot(sm(0.02, 0.85, P[1]), true);
+      css($('#fBoot'), 'opacity', done ? 1 : 0);
+    }
+    if (seg === 0 && !holding) {
+      const p0 = P[0];
+      tStats1(sm(0, 0.28, p0), p0 < 0.28);
+      const p = p0 < 0.28 ? 0 : cl(0.18 + (p0 - 0.28) * 0.82 / 0.72);
+      $$('.tile').forEach((t, i) => enter(t, sm(0.18 + i * 0.05, 0.3 + i * 0.05, p), 0, 14));
+      $$('[data-g]').forEach((b) => { const g = DATA.build[b.dataset.g]; txt(b, fmt(Math.round(g.to * eo(sm(0.25, 0.62, p))))); });
+      $$('[data-b]').forEach((b) => { const d = BARS[b.dataset.b]; const n = Math.round(24 * d[1] * eo(sm(0.4 + b.dataset.b * 0.04, 0.72, p))); txt(b, '█'.repeat(n) + '░'.repeat(24 - n)); });
+      $$('[data-bn]').forEach((b) => { const d = BARS[b.dataset.bn]; txt(b, fmt(Math.round(d[2] * eo(sm(0.4, 0.72, p))))); });
+      css($('#bars'), 'opacity', sm(0.36, 0.42, p)); css($('#sampleA'), 'opacity', sm(0.6, 0.7, p));
+      enter($('#win'), sm(0.3, 0.45, p), 0, 0);
+      $$('.rs').forEach((r) => {
+        const i = +r.dataset.r, k = eo(sm(0.34 + i * 0.08, 0.58 + i * 0.08, p));
+        const img = r.querySelector('img'); if (img) css(img, 'clipPath', `inset(0 0 ${(1 - k) * 100}% 0)`);
+        const e = r.querySelector('.edge'); if (e) { css(e, 'top', (k * 100) + '%'); css(e, 'opacity', k > 0 && k < 1 ? 1 : 0); }
+        const c = r.querySelector('.cap'); if (c) css(c, 'opacity', k >= 1 ? 1 : 0);
+      });
+      tGit(sm(0.72, 0.9, p), p >= 0.72);
+    }
+    if (seg >= 2) {
+      const p = P[2];
+      tIssues(sm(0, 0.28, p), p < 0.32);
+      const ub = $('#ubox'); const e = eo(sm(0.32, 0.38, p));
+      css(ub, 'opacity', e); css(ub, 'transform', `scale(${0.97 + 0.03 * e})`);
+      tUp(sm(0.38, 0.55, p), p >= 0.38 && p < 0.61);
+      txt($('#yk'), p >= 0.61 ? 'Y' : '');
+      css($('#wait'), 'display', p < 0.61 ? 'block' : 'none'); css($('#wait'), 'opacity', p > 0.56 ? 1 : 0);
+      const pr = sm(0.63, 0.86, p); // then holds at 100% for about a second
+      css($('#prog'), 'opacity', sm(0.61, 0.63, p));
+      const nb = Math.round(36 * pr); txt($('#pbar'), '█'.repeat(nb) + '░'.repeat(36 - nb));
+      txt($('#ptxt'), Math.round(pr * 100) + '% · ' + msgs[Math.min(msgs.length - 1, Math.floor(pr * msgs.length))]);
+    }
+    /* glitch + CRT off */
+    const pc = P[3];
+    let g = seg === 2 ? sm(0.66, 1, P[2]) : seg === 3 ? 1 - sm(0.3, 0.55, pc) * 0.6 : 0;
+    if (reduce) g = Math.min(g, 0.25);
+    jitter = g;
+    const jx = g > 0 ? (Math.random() - 0.5) * 26 * g * g : 0;
+    const active = g > 0 || seg === 3;
+    if (active || term.__fx) {
+    term.__fx = active;
+    term.classList.toggle('gl', g > 0);
+    term.style.setProperty('--gs', g.toFixed(3));
+    term.style.setProperty('--gx', Math.random() > 0.5 ? 1 : -1);
+    const sy = seg === 3 ? 1 - 0.994 * eo(sm(0, 0.5, pc)) : 1;
+    const sx = seg === 3 ? 1 - eo(sm(0.5, 0.75, pc)) : 1;
+    css(term, 'transform', `translateX(${jx}px) scale(${Math.max(sx, 0.002)},${sy})`);
+    css(term, 'filter', seg === 3 ? `brightness(${1 + 3 * sm(0.1, 0.5, pc)})` : (g > 0.6 && Math.random() < 0.15 ? 'hue-rotate(90deg) brightness(1.4)' : 'none'));
+    css(term, 'opacity', seg === 3 ? 1 - sm(0.75, 0.85, pc) : 1);
+    ['#s1', '#s2', '#s3'].forEach((id, i) => {
+      const s = $(id);
+      if (g > 0 && Math.random() < g * 0.7) {
+        css(s, 'display', 'flex'); css(s, 'top', Math.random() * 860 + 'px'); css(s, 'height', (8 + Math.random() * (i === 0 ? 90 : 30)) + 'px');
+        css(s, 'transform', `translateX(${(Math.random() - 0.5) * 120}px)`);
+      } else css(s, 'display', 'none');
+    });
+    }
+  }
+
+  /* --- flash + HRA --- */
+  const hra = $('#hra');
+  show(hra, seg >= 4);
+  css($('#flash'), 'opacity', seg === 4 ? 0.9 * (1 - sm(0, 1, P[4])) : 0);
+  if (seg >= 4) {
+    const q = P[6], sq = P[5];
+    const wl = $('#wLaunch'), wb = $('#wLobby');
+    show(wl, false); css($('#crest'), 'opacity', 0); show(wb, seg === 6);
+    const ws = $('#wSquad'), sout = seg === 6 ? eo(sm(0, 0.16, q)) : 0;
+    show(ws, seg === 5 || (seg === 6 && sout < 1));
+    if (seg >= 5) {
+      const ie = eo(sm(0, 0.12, sq));
+      css(ws, 'transform', seg === 6 ? `translateX(${-sout * 1500}px) skewX(${-10 * sout}deg)` : `translateX(${(1 - ie) * 1500}px) skewX(${-10 * (1 - ie)}deg)`);
+      enter($('#shead'), sm(0.06, 0.16, sq), 0, -30);
+      const n = DATA.squad.length;
+      DATA.squad.forEach((m, i) => {
+        const card = $(`.sq[data-i="${i}"]`); if (!card) return;
+        enter(card, sm(0.1 + i * 0.03, 0.24 + i * 0.03, sq), 0, 80);
+        m.stats.forEach(([k, v], j) => {
+          const f = eo(sm(0.24 + i * 0.02, 0.46 + i * 0.02, sq));
+          css($(`[data-sb="${i}-${j}"]`), 'width', (v * 10 * f) + '%');
+          txt($(`[data-sv="${i}-${j}"]`), Math.round(v * f));
+        });
+        const t = 0.5 + i * (0.3 / Math.max(1, n - 1)), x0 = 0.35 + ((i * 37) % 45) / 100;
+        const fill = sm(t - 0.12, t, sq), up = sq >= t;
+        css($(`[data-xp="${i}"]`), 'width', (up ? 12 * sm(t, t + 0.1, sq) : (x0 + (1 - x0) * eo(fill)) * 100) + '%');
+        txt($(`[data-lv="${i}"]`), m.lvl + (up ? 1 : 0));
+        const lu = card.querySelector('.lu'), lp = sm(t, t + 0.03, sq) - sm(t + 0.1, t + 0.15, sq);
+        css(lu, 'opacity', lp); css(lu, 'transform', `scale(${0.6 + 0.4 * eb(sm(t, t + 0.04, sq))})`);
+        css($(`[data-ul="${i}"]`), 'opacity', sm(t + 0.04, t + 0.1, sq));
+        card.classList.toggle('sel', sq > t - 0.02 && sq < t + 0.08);
+      });
+    }
+
+    if (seg === 6) {
+      const ie = eo(sm(0.02, 0.18, q));
+      css(wb, 'transform', `translateX(${(1 - ie) * 1500}px) skewX(${-10 * (1 - ie)}deg)`);
+      enter($('#lhead'), sm(0.12, 0.22, q), 0, -30);
+      $$('.tband').forEach((b, i) => enter(b, sm(0.18 + i * 0.04, 0.3 + i * 0.04, q), 0, -40));
+      const per = $('#teams > div').querySelectorAll('.trow').length || 1;
+      $$('.trow').forEach((r, i) => enter(r, sm(0.24 + (i % per) * 0.035 + (i >= per ? 0.02 : 0), 0.34 + (i % per) * 0.035 + (i >= per ? 0.02 : 0), q), -60, 0));
+      enter($('#settings'), sm(0.3, 0.45, q), 300, 0);
+      enter($('.qh'), sm(0.48, 0.52, q), 0, 0);
+      $$('.qq').forEach((c, i) => enter(c, sm(0.5 + i * 0.04, 0.62 + i * 0.04, q), 0, 40, true));
+      const r = q > 0.72;
+      if (r !== readyOn) {
+        readyOn = r;
+        $('#tog').classList.toggle('on', r); $('#tog').setAttribute('aria-checked', r);
+        txt($('#rstate'), r ? 'ON' : 'OFF'); css($('#rstate'), 'color', r ? '#7CE38E' : '#8FA8D6');
+        txt($('#rnote'), r ? 'Campus-XR is set' : 'Waiting on the squad…'); css($('#rnote'), 'color', r ? '#7CE38E' : '#B9C8E6');
+      }
+      const go = q > 0.78;
+      if (go !== goOn) { goOn = go; $('#go').classList.toggle('on', go); txt($('#golab'), go ? 'Start 2027' : 'Waiting for squad'); }
+    }
+  }
+
+  /* hud */
+  css($('#hud'), 'opacity', holding ? 0 : 1);
+}
+
+function loop(t) {
+  const dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0); lastT = t;
+  if (pos !== target) {
+    let sg = SEG.findIndex((x, i) => pos < cum[i + 1]); if (sg < 0) sg = SEG.length - 1;
+    if (target < pos && pos - 0.0001 <= cum[sg]) sg = Math.max(0, sg - 1);
+    const sp = (SEG[sg].len / SEG[sg].dur) * (target < pos ? 4 : 1) * (reduce ? 20 : 1);
+    pos = target > pos ? Math.min(target, pos + sp * dt) : Math.max(target, pos - sp * dt);
+  }
+  render(t);
+  // the globe screen only changes ~16 times a second, so don't ask the browser for every frame there
+  if (holding && !dispersing && pos === target) setTimeout(() => requestAnimationFrame(loop), 50); else requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ===== presenter navigation: one scroll = one section ===== */
+const STOPS = [0, cum[1] - 0.03, cum[2] - 0.03, cum[2] + SEG[2].len * 0.6, cum[6] - 0.03, cum[7] - 0.03];
+const goTo = (u) => { target = Math.max(0, Math.min(TOTAL, u)); };
+let holding = true, dispersing = false;
+const holdHTML = $('#hold').innerHTML;
+/* split every visible character on the holding screen into its own span and blow them apart */
+function disperse(done) {
+  dispersing = true;
+  const root = $('#hold'), hr = root.getBoundingClientRect(), k = hr.width / 1440 || 1;
+  const parts = [];
+  // globe characters come straight from its geometry
+  const cv = $('#gcv');
+  if (cv) {
+    const gr = cv.getBoundingClientRect(), gx = (gr.left - hr.left) / k, gy = (gr.top - hr.top) / k;
+    CELLS.forEach((c) => {
+      const l = cellLand(c, lastRot), ch = l ? c.land : c.ocean;
+      if (ch !== ' ') parts.push({ ch, x: gx + c.j * CW, y: gy + c.i * CH, font: "600 13px 'IBM Plex Mono', monospace", col: l ? '#33FF66' : '#1E7A3A' });
+    });
+  }
+  // every other character on the screen, measured once
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), rg = document.createRange();
+  while (tw.nextNode()) {
+    const n = tw.currentNode, el = n.parentElement;
+    if (!n.nodeValue.trim() || !el || el.closest('#globe')) continue;
+    const cs = getComputedStyle(el), font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    for (let q = 0; q < n.nodeValue.length; q++) {
+      const ch = n.nodeValue[q]; if (ch === ' ' || ch === '\n') continue;
+      rg.setStart(n, q); rg.setEnd(n, q + 1);
+      const r = rg.getBoundingClientRect();
+      parts.push({ ch, x: (r.left - hr.left) / k, y: (r.top - hr.top) / k, font, col: cs.color });
+    }
+  }
+  const W = hr.width / k, H = hr.height / k, ks = Math.min(1.5, stageScale * (devicePixelRatio || 1));
+  const fx = document.createElement('canvas');
+  fx.width = Math.round(W * ks); fx.height = Math.round(H * ks);
+  fx.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none';
+  [...root.children].forEach((c) => { c.style.visibility = 'hidden'; });
+  root.appendChild(fx);
+  const x = fx.getContext('2d'); x.setTransform(ks, 0, 0, ks, 0, 0); x.textBaseline = 'top';
+  const GLYPHS = '01アイウエオカキクケコサシスセソタチツテトナニヌネ@#$%&*+=<>';
+  const colDelay = {};
+  parts.forEach((p) => {
+    const col = Math.round(p.x / 14);
+    if (colDelay[col] === undefined) colDelay[col] = Math.random() * 700;
+    p.delay = colDelay[col] + p.y * 0.25 + Math.random() * 80; p.v = 120 + Math.random() * 260; p.swap = 0;
+  });
+  parts.sort((a, b) => (a.font < b.font ? -1 : a.font > b.font ? 1 : 0));
+  const dur = reduce ? 1 : 1300, t0 = performance.now();
+  const tick = (now) => {
+    let alive = false, curFont = '';
+    x.clearRect(0, 0, W, H);
+    for (let n = 0; n < parts.length; n++) {
+      const p = parts[n], ms = now - t0 - p.delay;
+      let dy = 0, a = 1, col = p.col;
+      if (ms > 0) {
+        const t = ms / 1000, k2 = Math.min(1, ms / dur);
+        if (k2 >= 1) continue;
+        dy = p.v * t + 520 * t * t; a = 1 - k2; col = k2 < 0.12 ? '#D6FFE0' : '#33FF66';
+        if (now - p.swap > 70 && Math.random() < 0.6) { p.swap = now; p.ch = GLYPHS[Math.floor(Math.random() * GLYPHS.length)]; }
+      }
+      alive = true;
+      if (p.y + dy > H) continue;
+      if (p.font !== curFont) { x.font = curFont = p.font; }
+      x.globalAlpha = a; x.fillStyle = col; x.fillText(p.ch, p.x, p.y + dy);
+    }
+    x.globalAlpha = 1;
+    if (alive && !reduce) requestAnimationFrame(tick); else { fx.remove(); dispersing = false; done(); }
+  };
+  requestAnimationFrame(tick);
+}
+$('#hold').addEventListener('click', () => next());
+function setHold(on) { holding = on; $('#hold').classList.toggle('off', !on); if (on) { $('#hold').innerHTML = holdHTML; globeT = -1; pos = 0; target = 0; } }
+function next() {
+  if (holding) { if (dispersing) return; disperse(() => { setHold(false); setTimeout(() => goTo(STOPS[1]), 350); }); return; }
+  if (pos !== target && target > pos) { pos = target; return; } // mid-animation: finish it
+  const n = STOPS.find((x) => x > pos + 0.02); if (n !== undefined) goTo(n);
+}
+function prev() {
+  if (holding) return;
+  if (pos <= STOPS[1] + 0.02) { setHold(true); return; }
+  const n = [...STOPS].reverse().find((x) => x < pos - 0.02); goTo(n === undefined ? 0 : n); }
+let lock = 0;
+const step = (dir) => { const now = performance.now(); if (now < lock) return; lock = now + 450; dir > 0 ? next() : prev(); };
+addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && goOn) { startMatch(); return; }
+  if (holding && !['ArrowLeft', 'ArrowUp', 'PageUp', 'Shift', 'Control', 'Alt', 'Meta', 'Tab', 'Escape'].includes(e.key)) { e.preventDefault(); next(); return; }
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); if (cd.style.display !== 'grid') next(); }
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); if (cd.style.display !== 'grid') prev(); }
+});
+let wheelAcc = 0, wheelT = 0;
+addEventListener('wheel', (e) => {
+  e.preventDefault();
+  if (cd.style.display === 'grid') return;
+  const now = performance.now(); if (now - wheelT > 250) wheelAcc = 0; wheelT = now;
+  wheelAcc += e.deltaY;
+  if (Math.abs(wheelAcc) > 40) { step(Math.sign(wheelAcc)); wheelAcc = 0; }
+}, { passive: false });
+let ty = null;
+addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', (e) => { if (ty === null) return; const d = ty - e.changedTouches[0].clientY; if (Math.abs(d) > 40 && cd.style.display !== 'grid') step(Math.sign(d)); ty = null; }, { passive: true });
+
+/* ===== start match countdown ===== */
+const cdIn = $('#cdIn');
+/* ===== end-screen fireworks + confetti ===== */
+let fxOn = false;
+function fireworks() {
+  const c = $('#fx'), x = c.getContext('2d'), W = 1440, H = 900;
+  const COLS = ['#FF7A1A', '#FFB070', '#6FE0FF', '#3C8CFF', '#FFFFFF', '#7CE38E', '#FFC93A'];
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const rockets = [], sparks = [], confetti = [];
+  let next = 0, last = performance.now();
+  fxOn = true; x.clearRect(0, 0, W, H);
+  const burst = (bx, by) => {
+    const col = pick(COLS), col2 = pick(COLS), n = 90;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, sp = 180 + Math.random() * 260;
+      sparks.push({ x: bx, y: by, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: Math.random() < 0.7 ? col : col2 });
+    }
+    for (let i = 0; i < 26; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 120 + Math.random() * 280;
+      confetti.push({ x: bx, y: by, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 120, r: Math.random() * 6, vr: (Math.random() - 0.5) * 12, w: 6 + Math.random() * 6, h: 10 + Math.random() * 8, c: pick(COLS), life: 1 });
+    }
+  };
+  const frame = (now) => {
+    if (!fxOn) { x.clearRect(0, 0, W, H); return; }
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (now > next) {
+      next = now + (reduce ? 1400 : 380 + Math.random() * 520);
+      if (reduce) burst(200 + Math.random() * 1040, 150 + Math.random() * 300);
+      else rockets.push({ x: 160 + Math.random() * 1120, y: H + 10, vy: -(620 + Math.random() * 260), ty: 120 + Math.random() * 320 });
+    }
+    x.globalCompositeOperation = 'source-over';
+    x.fillStyle = 'rgba(7,14,34,0.28)'; x.fillRect(0, 0, W, H);
+    x.globalCompositeOperation = 'lighter';
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i]; r.y += r.vy * dt;
+      x.fillStyle = '#FFE2B8'; x.beginPath(); x.arc(r.x, r.y, 3, 0, Math.PI * 2); x.fill();
+      if (r.y <= r.ty) { burst(r.x, r.y); rockets.splice(i, 1); }
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i]; p.vx *= 0.985; p.vy = p.vy * 0.985 + 240 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 0.75;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      x.globalAlpha = p.life; x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, 2.4, 0, Math.PI * 2); x.fill();
+    }
+    x.globalCompositeOperation = 'source-over';
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const p = confetti[i]; p.vx *= 0.98; p.vy = p.vy * 0.98 + 300 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.life -= dt * 0.3;
+      if (p.life <= 0 || p.y > H + 30) { confetti.splice(i, 1); continue; }
+      x.globalAlpha = Math.min(1, p.life * 1.5); x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.r * 2));
+      x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore();
+    }
+    x.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+function startMatch() {
+  if (!goOn || cd.style.display === 'grid') return;
+  cd.style.display = 'grid';
+  let n = 3;
+  const tick = () => {
+    if (n > 0) { cdIn.innerHTML = `<div class="t">Match starting</div><div class="n">${n}</div>`; n--; setTimeout(tick, reduce ? 300 : 800); }
+    else { cdIn.innerHTML = `<div class="t">See you in 2027</div><button type="button" id="again">Replay</button>`; $('#again').focus(); fireworks(); }
+  };
+  tick();
+}
+$('#go').addEventListener('click', startMatch);
+cd.addEventListener('click', (e) => { if (e.target.id === 'again') { cd.style.display = 'none'; fxOn = false; setHold(true); } });
+})();
+</script>
+</body>
+</html>
